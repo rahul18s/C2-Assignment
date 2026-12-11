@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "6565:6565"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Container starts offline; set OPENAI_API_KEY in .env and SKA_USE_FAKE_LLM=false for live answers.
+      SKA_USE_FAKE_LLM: ${SKA_USE_FAKE_LLM:-true}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SKA_CORPUS_DIR: /app/data/corpus
+      SKA_INDEX_DIR: /app/data/index
+      SKA_AUDIT_LOG_PATH: /app/data/logs/audit.jsonl
+    volumes:
+      - ska-audit-logs:/app/data/logs
+      - ./data/index:/app/data/index
+
+volumes:
+  ska-audit-logs:

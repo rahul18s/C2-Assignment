@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Assistant app (see also assistant/.gitignore)
+assistant/.venv/
+assistant/__pycache__/
+assistant/**/__pycache__/
+assistant/.pytest_cache/
+assistant/.mypy_cache/
+assistant/.ruff_cache/
+assistant/.env
+assistant/data/index/
+assistant/data/eval_*/
+assistant/data/logs/
+assistant/reports/*.json
+assistant/*.egg-info/
+assistant/dist/
+assistant/build/
+
+# Demo videos (host links only, not binaries)
+*.mp4
+*.mov
+*.webm
+*.mkv
